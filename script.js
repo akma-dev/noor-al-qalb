@@ -87,15 +87,18 @@ function getDayShortLabel(dateStr) {
   return d.toLocaleDateString("en-US", { weekday: "short" });
 }
 
-// --- Application State ---
-let state = JSON.parse(localStorage.getItem("noorAlQalbState")) || {
-  lightLevel: 75,
+// --- Application State (Uniform Starting Neutral State = 20 Noor, Unlimited Growth) ---
+const STORAGE_KEY = "noorAlQalbState_v2";
+const NEUTRAL_START = 20;
+
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+  lightLevel: NEUTRAL_START,
   lastActiveDate: getTodayKey(),
   completedToday: [],
   history: {},
   customHabits: [
-    { id: 1, name: "Avoid Listening to Music", type: "quit-sin", streak: 3 },
-    { id: 2, name: "Read 2 Pages of Qur'an Translation", type: "build-deed", streak: 2 }
+    { id: 1, name: "Avoid Listening to Music", type: "quit-sin", streak: 0 },
+    { id: 2, name: "Read 2 Pages of Qur'an Translation", type: "build-deed", streak: 0 }
   ]
 };
 
@@ -104,14 +107,13 @@ if (!state.lastActiveDate) state.lastActiveDate = getTodayKey();
 
 function saveState() {
   state.history[getTodayKey()] = state.lightLevel;
-  localStorage.setItem("noorAlQalbState", JSON.stringify(state));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
 // --- Automatic Midnight Reset Check ---
 function checkMidnightReset() {
   const today = getTodayKey();
   if (state.lastActiveDate !== today) {
-    // Archive previous day's final Noor score before clearing daily checkboxes
     state.history[state.lastActiveDate] = state.lightLevel;
     state.completedToday = [];
     state.lastActiveDate = today;
@@ -123,6 +125,7 @@ function checkMidnightReset() {
 
 // --- DOM Elements ---
 const lightPercentageEl = document.getElementById("light-percentage");
+const noorRankEl = document.getElementById("noor-rank");
 const noorHeartLayer = document.getElementById("noor-heart-layer");
 const glowBlur = document.getElementById("glow-blur");
 const sunburstRays = document.getElementById("sunburst-rays");
@@ -136,6 +139,16 @@ const dhikrWhisper = document.getElementById("dhikr-whisper");
 const historyGrid = document.getElementById("history-grid");
 
 let isAudioOn = false;
+
+// --- Spiritual Station Title Based on Unlimited Noor ---
+function getNoorRank(lvl) {
+  if (lvl < 15) return "• Clouded Heart";
+  if (lvl < 40) return "• Spark of Iman";
+  if (lvl < 75) return "• Steady Flame";
+  if (lvl < 120) return "• Illuminated Qalb";
+  if (lvl < 200) return "• Radiant Sanctuary";
+  return "• Noor ‘Ala Noor";
+}
 
 // --- Render 7-Day Heart Log ---
 function renderHistory() {
@@ -156,10 +169,10 @@ function renderHistory() {
     let scoreLabel = "—";
 
     if (typeof score === "number") {
-      scoreLabel = `${score}%`;
+      scoreLabel = `${score}`;
       if (score >= 70) {
         orbStyle = "background: #FDE68A; box-shadow: 0 0 10px #F59E0B;";
-      } else if (score >= 30) {
+      } else if (score >= 20) {
         orbStyle = "background: #D97706;";
       } else {
         orbStyle = "background: #1E293B; border: 1px solid #334155;";
@@ -175,16 +188,19 @@ function renderHistory() {
   }
 }
 
-// --- Update Anatomical Heart Visuals Smoothly (0% - 100%) ---
+// --- Update Anatomical Heart Visuals (0 Floor, Unlimited Ceiling) ---
 function renderHeart() {
-  const lvl = Math.max(0, Math.min(100, state.lightLevel));
+  const lvl = Math.max(0, state.lightLevel);
   state.lightLevel = lvl;
-  lightPercentageEl.textContent = `${lvl}%`;
+  lightPercentageEl.textContent = `${lvl}`;
+  noorRankEl.textContent = getNoorRank(lvl);
 
-  const ratio = lvl / 100;
-  noorHeartLayer.style.opacity = ratio.toFixed(2);
+  // Visual brightness scales smoothly from 0 to 100, and stays at full radiance above 100
+  const visualRatio = Math.min(1, lvl / 100);
+  noorHeartLayer.style.opacity = visualRatio.toFixed(2);
 
-  if (lvl < 20) {
+  if (lvl < 15) {
+    // Dark State: ZERO outer glow, ZERO rays, ZERO SVG blur, and complete silence
     noorHeartLayer.removeAttribute("filter");
     sunburstRays.style.opacity = "0";
     outerAura.style.opacity = "0";
@@ -194,12 +210,13 @@ function renderHeart() {
     heartStatusText.textContent =
       "The heart is dark and silent — yet the Door of Mercy is wide open. Press Taubah.";
   } else {
+    // Illuminated State: Glow & sunburst rays scale smoothly and continue glowing endlessly
     noorHeartLayer.setAttribute("filter", "url(#softGlow)");
-    glowBlur.setAttribute("stdDeviation", (ratio * 14).toFixed(1));
-    sunburstRays.style.opacity = (ratio * 0.9).toFixed(2);
-    outerAura.style.opacity = (ratio * 0.95).toFixed(2);
-    outerAura.style.transform = `scale(${(0.75 + ratio * 0.45).toFixed(2)})`;
-    heartSvg.style.animationDuration = `${(3.2 - ratio * 1.1).toFixed(1)}s`;
+    glowBlur.setAttribute("stdDeviation", (Math.max(4, visualRatio * 15)).toFixed(1));
+    sunburstRays.style.opacity = (visualRatio * 0.95).toFixed(2);
+    outerAura.style.opacity = (visualRatio * 0.95).toFixed(2);
+    outerAura.style.transform = `scale(${(0.72 + visualRatio * 0.5).toFixed(2)})`;
+    heartSvg.style.animationDuration = `${(3.2 - visualRatio * 1.1).toFixed(1)}s`;
 
     dhikrWhisper.classList.add("visible");
     if (isAudioOn) {
@@ -208,12 +225,15 @@ function renderHeart() {
       dhikrWhisper.classList.remove("pulsing");
     }
 
-    if (lvl >= 70) {
+    if (lvl >= 100) {
       heartStatusText.textContent =
-        "Masha'Allah — Your heart is radiant with remembrance and obedience.";
+        "Noor ‘Ala Noor — Light upon light! Keep ascending through steadfast remembrance.";
+    } else if (lvl >= 50) {
+      heartStatusText.textContent =
+        "Masha'Allah — Your heart is glowing warmly with remembrance and obedience.";
     } else {
       heartStatusText.textContent =
-        "The light is dimming slightly — nurture your heart with Salah and dhikr.";
+        "Your heart holds a living spark of Iman. Nurture it with Salah and dhikr.";
     }
   }
 
@@ -381,14 +401,14 @@ document.getElementById("custom-habit-form").addEventListener("submit", (e) => {
   saveState();
 });
 
-// --- Always-Available Taubah Button (Displays Both Hadith Qudsi Passages) ---
+// --- Always-Available Taubah Button ---
 document.getElementById("taubah-btn").addEventListener("click", () => {
   taubahRipple.classList.remove("animate");
   void taubahRipple.offsetWidth;
   taubahRipple.classList.add("animate");
 
-  if (state.lightLevel < 35) {
-    state.lightLevel = 35;
+  if (state.lightLevel < NEUTRAL_START) {
+    state.lightLevel = NEUTRAL_START;
   } else {
     state.lightLevel += 8;
   }
@@ -419,10 +439,10 @@ let audioCtx = null;
 let heartbeatInterval = null;
 
 function playDoubleHeartbeat() {
-  if (!audioCtx || state.lightLevel < 20) return;
+  if (!audioCtx || state.lightLevel < 15) return;
 
   const now = audioCtx.currentTime;
-  const volumeScale = Math.max(0.04, (state.lightLevel / 100) * 0.14);
+  const volumeScale = Math.max(0.04, Math.min(1, state.lightLevel / 100) * 0.14);
 
   [0, 0.34].forEach((offset, idx) => {
     const osc = audioCtx.createOscillator();
@@ -471,6 +491,6 @@ function initLists() {
 }
 
 checkMidnightReset();
-setInterval(checkMidnightReset, 60000); // Automatically checks every minute for midnight rollover
+setInterval(checkMidnightReset, 60000);
 initLists();
 renderHeart();
