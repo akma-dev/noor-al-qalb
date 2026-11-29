@@ -62,8 +62,9 @@ const REMINDERS = {
     ]
   },
   mercy: {
-    tag: "Hadith Qudsi • Vastness of Mercy",
+    tag: "Ibn al-Qayyim & Hadith Qudsi • Reverence & Mercy",
     paragraphs: [
+      "“We must not regard ādāb or sins as great or minor, but we should focus on the magnanimity of Who we are disobeying.” — Hāfiz Ibn al-Qayyim (رحمه الله)",
       "“O My servant! Even if your sins are as numerous as the stars in the sky, even if your sins are as numerous as all the leaves on all the trees of the world, even if your sins are as numerous as all the sand particles of the entire earth, even if your sins are like the foam of the oceans of the world, then know that even then your sins are few, and My Mercy is greater. My servant, come to Me and I will forgive you.”"
     ]
   },
