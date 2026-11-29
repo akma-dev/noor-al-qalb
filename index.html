@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor al-Qalb — Light of the Heart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="particle-layer"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <h1>Noor al-Qalb</h1>
+      <span class="subtitle">نُورُ الْقَلْب • Reflection &amp; Mujāhadah</span>
+    </div>
+    <div class="header-actions">
+      <button id="audio-toggle" class="icon-btn" title="Toggle Soft Heartbeat Dhikr">
+        <span id="audio-icon">🔇</span> <span class="btn-label">Dhikr Pulse</span>
+      </button>
+      <button id="reset-day-btn" class="icon-btn" title="Start a New Day">
+        ↻ <span class="btn-label">New Day</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- Left Column: Detailed Anatomical SVG Heart, Taubah & 7-Day Log -->
+    <section class="heart-stage glass-card">
+      <div class="light-meter-badge">
+        <span>Noor Level:</span>
+        <strong id="light-percentage">75%</strong>
+      </div>
+
+      <div class="heart-wrapper" id="heart-wrapper">
+        <div class="sunburst-rays" id="sunburst-rays"></div>
+        <div class="outer-aura" id="outer-aura"></div>
+        <div class="taubah-ripple" id="taubah-ripple"></div>
+
+        <!-- Detailed Multi-Layered Anatomical Heart SVG -->
+        <svg id="qalb-svg" viewBox="0 0 320 340" class="qalb-svg">
+          <defs>
+            <radialGradient id="noorBodyGrad" cx="48%" cy="55%" r="54%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="35%" stop-color="#FEF08A" />
+              <stop offset="72%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#B45309" />
+            </radialGradient>
+
+            <linearGradient id="noorAortaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="55%" stop-color="#EA580C" />
+              <stop offset="100%" stop-color="#9A3412" />
+            </linearGradient>
+
+            <linearGradient id="noorVeinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#BAE6FD" />
+              <stop offset="60%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#0369A1" />
+            </linearGradient>
+
+            <radialGradient id="darkBodyGrad" cx="48%" cy="55%" r="58%">
+              <stop offset="0%" stop-color="#1E293B" />
+              <stop offset="65%" stop-color="#0F172A" />
+              <stop offset="100%" stop-color="#060911" />
+            </radialGradient>
+
+            <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur id="glow-blur" stdDeviation="12" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+
+          <!-- LAYER 1: Base Dark Anatomical Heart -->
+          <g fill="url(#darkBodyGrad)" stroke="#1E293B" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M112 36 L112 96 L136 98 L136 36 C128 32, 120 32, 112 36 Z" />
+            <path d="M116 218 L116 266 C124 270, 132 270, 138 266 L138 226 Z" />
+            <path d="M138 92 C138 40, 202 36, 208 86 L208 110 L182 108 L182 84 C178 66, 160 68, 160 92 Z" />
+            <path d="M152 48 L152 20 C156 18, 161 18, 164 20 L164 46 Z" />
+            <path d="M170 46 L174 18 C178 17, 183 18, 186 21 L182 48 Z" />
+            <path d="M188 53 L196 27 C200 27, 204 29, 206 32 L198 58 Z" />
+            <path d="M148 116 C148 84, 198 78, 240 82 L238 102 C208 98, 180 104, 174 124 Z" />
+            <path d="M148 96 C132 88, 108 88, 92 92 L94 106 C110 102, 130 104, 146 110 Z" />
+            <path d="M112 94 C82 104, 72 146, 86 184 C96 208, 114 220, 128 220 L132 100 Z" />
+            <path d="M126 98 C154 92, 196 102, 214 128 C236 160, 238 214, 234 256 C232 284, 218 302, 196 296 C154 284, 106 238, 88 188 C76 154, 92 108, 126 98 Z" />
+          </g>
+
+          <!-- LAYER 2: Illuminated Anatomical Heart -->
+          <g id="noor-heart-layer" filter="url(#softGlow)">
+            <path d="M112 36 L112 96 L136 98 L136 36 C128 32, 120 32, 112 36 Z" fill="url(#noorVeinGrad)" />
+            <path d="M116 218 L116 266 C124 270, 132 270, 138 266 L138 226 Z" fill="url(#noorVeinGrad)" />
+            <path d="M138 92 C138 40, 202 36, 208 86 L208 110 L182 108 L182 84 C178 66, 160 68, 160 92 Z" fill="url(#noorAortaGrad)" />
+            <path d="M152 48 L152 20 C156 18, 161 18, 164 20 L164 46 Z" fill="url(#noorAortaGrad)" />
+            <path d="M170 46 L174 18 C178 17, 183 18, 186 21 L182 48 Z" fill="url(#noorAortaGrad)" />
+            <path d="M188 53 L196 27 C200 27, 204 29, 206 32 L198 58 Z" fill="url(#noorAortaGrad)" />
+            <path d="M148 116 C148 84, 198 78, 240 82 L238 102 C208 98, 180 104, 174 124 Z" fill="url(#noorVeinGrad)" />
+            <path d="M148 96 C132 88, 108 88, 92 92 L94 106 C110 102, 130 104, 146 110 Z" fill="url(#noorVeinGrad)" />
+            <path d="M112 94 C82 104, 72 146, 86 184 C96 208, 114 220, 128 220 L132 100 Z" fill="url(#noorBodyGrad)" opacity="0.92" />
+            <path d="M126 98 C154 92, 196 102, 214 128 C236 160, 238 214, 234 256 C232 284, 218 302, 196 296 C154 284, 106 238, 88 188 C76 154, 92 108, 126 98 Z" fill="url(#noorBodyGrad)" />
+            <ellipse cx="164" cy="182" rx="34" ry="48" transform="rotate(-22 164 182)" fill="#FFFFFF" opacity="0.28" />
+          </g>
+
+          <!-- LAYER 3: Anatomical Coronary Arteries -->
+          <g fill="none" stroke-linecap="round" opacity="0.55">
+            <path d="M154 124 C162 164, 178 214, 204 276" stroke="#7C2D12" stroke-width="2.6" />
+            <path d="M162 158 C142 174, 124 194, 112 214" stroke="#7C2D12" stroke-width="1.8" />
+            <path d="M172 194 C192 206, 208 222, 218 242" stroke="#7C2D12" stroke-width="1.8" />
+            <path d="M184 232 C166 244, 152 256, 144 268" stroke="#7C2D12" stroke-width="1.5" />
+            <path d="M126 102 C112 134, 108 172, 124 216" stroke="#0F172A" stroke-width="2" opacity="0.45" />
+          </g>
+        </svg>
+
+        <!-- "Allah • Allah" Centered Inside the Heart -->
+        <div id="dhikr-whisper" class="dhikr-whisper">
+          <span class="arabic-allah">اللّٰهُ • اللّٰهُ</span>
+          <span class="latin-allah">Allāh • Allāh</span>
+        </div>
+      </div>
+
+      <p id="heart-status-text" class="heart-status">
+        Masha'Allah — Your heart is radiant with remembrance and obedience.
+      </p>
+
+      <!-- Always-Available Taubah Button -->
+      <button id="taubah-btn" class="taubah-btn">
+        ✦ Make Sincere Taubah (Repentance)
+      </button>
+
+      <!-- 7-Day Noor History Log -->
+      <div class="history-box">
+        <div class="history-header">
+          <span>7-Day Heart Log</span>
+          <span class="auto-reset-tag">Auto-resets at Midnight</span>
+        </div>
+        <div class="history-grid" id="history-grid"></div>
+      </div>
+
+      <!-- Gentle Reminder / Both Hadith Qudsi Passages -->
+      <div class="reminder-box" id="reminder-box">
+        <span class="reminder-tag" id="reminder-tag">Hadith Qudsi • Vastness of Mercy &amp; Open Door</span>
+        <div id="reminder-body" class="reminder-body">
+          <p>
+            “O My servant! Even if your sins are as numerous as the stars in the sky, even if your sins are as numerous as all the leaves on all the trees of the world, even if your sins are as numerous as all the sand particles of the entire earth, even if your sins are like the foam of the oceans of the world, then know that even then your sins are few, and My Mercy is greater. My servant, come to Me and I will forgive you.”
+          </p>
+          <p class="second-hadith">
+            “O My servant, if you made taubah but then returned to your sin, if you made taubah again and again returned to your sin, if you make taubah a hundred times and return to your sin a hundred times, even then My Door is open. Come to Me and I will accept your taubah.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Interactive Habits, Sins & Custom Mujahadah -->
+    <section class="controls-panel">
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="ibadah">Salah &amp; Mamulat</button>
+        <button class="tab-btn" data-tab="deeds">Good Deeds</button>
+        <button class="tab-btn" data-tab="sins">Sins &amp; Slips</button>
+        <button class="tab-btn" data-tab="mujahadah">My Struggles</button>
+      </nav>
+
+      <!-- TAB 1: Salah & Morning/Evening Mamulat -->
+      <div class="tab-content active" id="tab-ibadah">
+        <div class="glass-card group-card">
+          <h3>Daily Prayers (Fard &amp; Nawafil)</h3>
+          <p class="hint">Click each prayer completed on time to illuminate the heart (+10 Noor)</p>
+          <div class="chip-grid" id="salah-list"></div>
+        </div>
+
+        <div class="glass-card group-card">
+          <h3>Morning Mamulat</h3>
+          <p class="hint">Start your morning with light (+8 Noor each)</p>
+          <div class="chip-grid" id="morning-list"></div>
+        </div>
+
+        <div class="glass-card group-card">
+          <h3>Evening Mamulat</h3>
+          <p class="hint">Protect your heart as the day closes (+8 Noor each)</p>
+          <div class="chip-grid" id="evening-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: General Good Deeds -->
+      <div class="tab-content" id="tab-deeds">
+        <div class="glass-card group-card">
+          <h3>Daily Good Deeds</h3>
+          <p class="hint">Every act of obedience and kindness polishes the heart (+8 Noor)</p>
+          <div class="chip-grid" id="good-deeds-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Day-to-Day Sins & Heedlessness -->
+      <div class="tab-content" id="tab-sins">
+        <div class="glass-card group-card">
+          <h3>Day-to-Day Sins &amp; Heedlessness</h3>
+          <p class="hint">Honest self-accounting (Muhasabah). Logging a slip dims the light, reminding you to turn back with Taubah.</p>
+          <div class="chip-grid" id="sins-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Custom Mujahadah (Quitting a Sin / Building a Deed) -->
+      <div class="tab-content" id="tab-mujahadah">
+        <div class="glass-card verse-banner">
+          <p class="arabic-verse">وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ</p>
+          <p class="verse-translation">
+            “And those who strive for Us — We will surely guide them to Our ways. And indeed, Allah is with the doers of good.” <span>(Surah Al-‘Ankabut 29:69)</span>
+          </p>
+        </div>
+
+        <div class="glass-card group-card">
+          <h3>Add a Personal Struggle or Goal</h3>
+          <form id="custom-habit-form" class="habit-form">
+            <input type="text" id="habit-name" placeholder="e.g., Avoid Music, No Doomscrolling, Read 2 Pages Qur'an..." required />
+            <select id="habit-type">
+              <option value="quit-sin">Sin I am Trying to Leave</option>
+              <option value="build-deed">Good Deed I am Building</option>
+            </select>
+            <button type="submit" class="primary-btn">+ Create</button>
+          </form>
+
+          <div id="custom-habits-container" class="custom-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
